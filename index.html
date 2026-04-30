@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-padding-top: 80px;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mohammed Uvais Mohajir F | Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --bg: #ffffff;
+            --section-bg: #f8fafc;
+            --text: #334155;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --skill-bg: #f1f5f9;
+        }
+
+        [data-theme="dark"] {
+            --primary: #f8fafc;
+            --accent: #3b82f6;
+            --bg: #0f172a;
+            --section-bg: #1e293b;
+            --text: #cbd5e1;
+            --border: #334155;
+            --card-bg: #1e293b;
+            --skill-bg: #334155;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar & Theme Toggle Adjustment */
+        .navbar { background: #0f172a !important; border-bottom: 1px solid var(--border); z-index: 1030; }
+        .navbar-brand, .nav-link { color: #ffffff !important; }
+        
+        #theme-toggle { 
+            cursor: pointer; padding: 6px 12px; border-radius: 20px; 
+            background: rgba(255,255,255,0.15); color: #fff; 
+            font-size: 0.9rem; margin-left: 10px;
+        }
+
+        /* Hero */
+        .hero { padding: 100px 20px; text-align: center; }
+        .section-title { color: var(--primary); font-weight: 800; margin-bottom: 50px; text-align: center; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: var(--accent); margin: 12px auto; border-radius: 2px; }
+
+        .btn-accent { background: var(--accent) !important; color: #ffffff !important; border: none; padding: 12px 28px; border-radius: 8px; font-weight: 600; }
+        .btn-outline { border: 2px solid var(--accent); color: var(--accent) !important; background: transparent; padding: 10px 25px; border-radius: 8px; font-weight: 600; }
+
+        /* Skill Capsules */
+        .skill-capsule {
+            background: var(--skill-bg);
+            border: 1px solid var(--border);
+            border-radius: 50px; padding: 10px 18px; margin: 8px 0;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .skill-progress { width: 70px; background: rgba(0,0,0,0.1); height: 8px; border-radius: 10px; }
+        .skill-fill { background: var(--accent); height: 100%; border-radius: 10px; }
+
+        /* Project Cards */
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px; padding: 25px; height: 100%;
+            transition: 0.3s; display: flex; flex-direction: column;
+        }
+        .project-card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .tech-tag { font-size: 0.75rem; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
+        .feature-list { padding-left: 1.2rem; font-size: 0.85rem; margin-bottom: 1rem; }
+
+        /* Certificate Scroller */
+        #certCarousel { max-width: 800px; margin: 0 auto; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .carousel-item img { width: 100%; height: auto; object-fit: contain; background: #fff; }
+
+        footer { background: #0f172a; color: #94a3b8; padding: 40px; }
+        [data-theme="dark"] .text-muted {
+        color: #94a3b8 !important; /* Lighter slate color for dark mode readability */
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 60px 10px; }
+            .hero h1 { font-size: 1.8rem; }
+            .nav-item { margin: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.1); width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">UVAIS MOHAJIR</a>
+        
+        <!-- Toggle & Menu Button grouped together for mobile visibility -->
+        <div class="d-flex align-items-center">
+            <div id="theme-toggle" title="Toggle Light/Dark Mode"><i class="fas fa-moon"></i></div>
+            <button class="navbar-toggler ms-2 border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu" style="background: white;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-center text-center">
+                <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3" style="color: var(--primary)">Hi 👋 I'm Mohammed Uvais Mohajir F</h1>
+        <h4 class="text-secondary mb-4">Java Full Stack Developer</h4>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a href="https://uvais-mohajir.github.io/RESUME-PDF/RESUME.pdf" target="_blank" class="btn btn-outline"><i class="fas fa-eye me-2"></i> View Resume</a>
+            <a href="https://raw.githubusercontent.com/Uvais-Mohajir/RESUME-PDF/main/RESUME.pdf" download class="btn btn-outline"><i class="fas fa-download me-2"></i> Download Resume</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="py-5" style="background: var(--section-bg);">
+    <div class="container text-center">
+        <h2 class="section-title">ABOUT ME</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <p class="px-2">I am a Java Full Stack Developer dedicated to building functional, user-friendly web applications. I have a strong technical foundation in Java, and Spring Boot, and I specialize in creating end-to-end solutions that work seamlessly from the database to the browser.</p>
+                <p class="px-2">I have successfully developed and delivered a variety of projects, including real estate platforms, hotel booking systems, and online quiz applications. My experience covers the entire development process: designing databases with MySQL, building secure backend logic, and creating responsive frontends that look great on any device.</p>
+                <p class="px-2">I focus on writing clean, organized code and building systems that are secure and easy to use. I am passionate about web development and always look for the most efficient ways to bring digital ideas to life.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="py-5" style="background: var(--section-bg);">
+    <div class="container">
+        <h2 class="section-title">TECHNICAL SKILLS</h2>
+        <div class="row g-4">
+            <!-- Programming Languages -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <h6 class="fw-bold mb-3"><i class="fas fa-code me-2 text-primary"></i> Programming Languages</h6>
+                <div class="skill-capsule"><span>Java</span><div class="skill-progress"><div class="skill-fill" style="width: 85%;"></div></div></div>
+                <div class="skill-capsule"><span>JavaScript</span><div class="skill-progress"><div class="skill-fill" style="width: 65%;"></div></div></div>
+                <div class="skill-capsule"><span>PHP</span><div class="skill-progress"><div class="skill-fill" style="width: 75%;"></div></div></div>
+                <div class="skill-capsule"><span>Python</span><div class="skill-progress"><div class="skill-fill" style="width: 50%;"></div></div></div>
+            </div>
+            <!-- Frontend Technologies -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <h6 class="fw-bold mb-3"><i class="fas fa-desktop me-2 text-primary"></i> Frontend Technologies</h6>
+                <div class="skill-capsule"><span>HTML5/CSS3</span><div class="skill-progress"><div class="skill-fill" style="width: 75%;"></div></div></div>
+                <div class="skill-capsule"><span>Bootstrap</span><div class="skill-progress"><div class="skill-fill" style="width: 55%;"></div></div></div>
+                <div class="skill-capsule"><span>React JS</span><div class="skill-progress"><div class="skill-fill" style="width: 50%;"></div></div></div>
+                <div class="skill-capsule"><span>Thymeleaf</span><div class="skill-progress"><div class="skill-fill" style="width: 76%;"></div></div></div>
+            </div>
+            <!-- Backend Technologies -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <h6 class="fw-bold mb-3"><i class="fas fa-server me-2 text-primary"></i> Backend Technologies</h6>
+                <div class="skill-capsule"><span>Spring Boot</span><div class="skill-progress"><div class="skill-fill" style="width: 72%;"></div></div></div>
+                <div class="skill-capsule"><span>RESTful APIs</span><div class="skill-progress"><div class="skill-fill" style="width: 65%;"></div></div></div>
+                <div class="skill-capsule"><span>JWT Security</span><div class="skill-progress"><div class="skill-fill" style="width: 62%;"></div></div></div>
+                <div class="skill-capsule"><span>Hibernate</span><div class="skill-progress"><div class="skill-fill" style="width: 62%;"></div></div></div>
+            </div>
+            <!-- Databases -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <h6 class="fw-bold mb-3"><i class="fas fa-database me-2 text-primary"></i> Databases</h6>
+                <div class="skill-capsule"><span>MySQL</span><div class="skill-progress"><div class="skill-fill" style="width: 82%;"></div></div></div>
+                <div class="skill-capsule"><span>Oracle SQL</span><div class="skill-progress"><div class="skill-fill" style="width: 70%;"></div></div></div>
+                <div class="skill-capsule"><span>MongoDB</span><div class="skill-progress"><div class="skill-fill" style="width: 50%;"></div></div></div>
+            </div>
+            <!-- Testing & API Tools -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <h6 class="fw-bold mb-3"><i class="fas fa-flask me-2 text-primary"></i> Testing & API Tools</h6>
+                <div class="skill-capsule"><span>JUnit</span><div class="skill-progress"><div class="skill-fill" style="width: 55%;"></div></div></div>
+                <div class="skill-capsule"><span>Postman</span><div class="skill-progress"><div class="skill-fill" style="width: 45%;"></div></div></div>
+            </div>
+            <!-- Tools & Others -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <h6 class="fw-bold mb-3"><i class="fas fa-wrench me-2 text-primary"></i> Tools & Others</h6>
+                <div class="skill-capsule"><span>AWS(EC2)</span><div class="skill-progress"><div class="skill-fill" style="width: 40%;"></div></div></div>
+                <div class="skill-capsule"><span>Git/GitHub</span><div class="skill-progress"><div class="skill-fill" style="width: 45%;"></div></div></div>
+                <div class="skill-capsule"><span>Maven</span><div class="skill-progress"><div class="skill-fill" style="width: 60%;"></div></div></div>
+                <div class="skill-capsule"><span>VS Code/IDEA</span><div class="skill-progress"><div class="skill-fill" style="width: 65%;"></div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-5">
+    <div class="container">
+        <h2 class="section-title">PROJECTS</h2>
+        <div class="row g-4">
+            
+            <!-- 1. Hotel Booking System -->
+            <div class="col-12 col-lg-6">
+                <div class="project-card">
+                    <span class="tech-tag">Java, Spring Boot, Thymeleaf, MySQL, Hibernate/JPA, JUnit</span>
+                    <h5 class="fw-bold">Hotel Booking System</h5>
+                    <p class="small text-muted">Full-stack system with role-based modules for Admin, Manager, and User.</p>
+                    <ul class="feature-list small flex-grow-1">
+                        <li>Hotel listing and room booking system.</li>
+                        <li>Integrated Razorpay payment gateway & Swagger/OpenAPI.</li>
+                        <li>Secure authentication and role-based dashboards.</li>
+                    </ul>
+                    <div class="mt-3">
+                        <a href="https://github.com/Uvais-Mohajir/hotel-booking-system" target="_blank" class="btn btn-sm btn-outline"><i class="fab fa-github me-1"></i> Source Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Online Quiz Application -->
+            <div class="col-12 col-lg-6">
+                <div class="project-card">
+                    <span class="tech-tag">Java, Spring Boot, Thymeleaf, MongoDB, Spring Security, JUnit</span>
+                    <h5 class="fw-bold">Online Quiz Application</h5>
+                    <p class="small text-muted">Platform supporting Admin, Mentor, and Participant roles with timed exams.</p>
+                    <ul class="feature-list small flex-grow-1">
+                        <li>Excel-based bulk question upload & OTP-based verification.</li>
+                        <li>Automatic score calculation and result dashboards.</li>
+                        <li>Spring Security with role-based authentication.</li>
+                    </ul>
+                    <div class="mt-3">
+                        <a href="https://github.com/Uvais-Mohajir/Quiz-Application" target="_blank" class="btn btn-sm btn-outline"><i class="fab fa-github me-1"></i> Source Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. RealNest – Real Estate Platform -->
+            <div class="col-12 col-lg-6">
+                <div class="project-card">
+                    <span class="tech-tag">Java, Spring Boot, React, MySQL, Bootstrap, JUnit</span>
+                    <h5 class="fw-bold">RealNest – Real Estate Listing Platform</h5>
+                    <p class="small text-muted">Full-stack property listing platform with admin moderation workflows.</p>
+                    <ul class="feature-list small flex-grow-1">
+                        <li>Advanced search, filtering, and owner-side dashboards.</li>
+                        <li>Admin moderation workflow for property approvals.</li>
+                        <li>Role-based access for Customer, Owner, and Admin.</li>
+                    </ul>
+                    <div class="d-flex gap-2 mt-3 flex-wrap">
+                        <a href="http://github.com/Uvais-Mohajir/RealNest-Frontend" target="_blank" class="btn btn-sm btn-outline"><i class="fab fa-github me-1"></i> Frontend Source</a>
+                        <a href="https://github.com/Uvais-Mohajir/RealNest-Backend" target="_blank" class="btn btn-sm btn-outline"><i class="fab fa-github me-1"></i> Backend Source</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Unified Smart Travel Card -->
+            <div class="col-12 col-lg-6">
+                <div class="project-card">
+                    <span class="tech-tag">PHP, MySQL, HTML, CSS, JavaScript</span>
+                    <h5 class="fw-bold">Smart Travel Card for PwD</h5>
+                    <p class="small text-muted">QR-code-based digital travel card system hosted on the Cloud.</p>
+                    <ul class="feature-list small flex-grow-1">
+                        <li>Centralized digital ID system with secure user database.</li>
+                        <li>Automated multi-department approval workflow.</li>
+                        <li>Cloud-based hosting for high accessibility and scalability.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 5. Event Hall Booking System -->
+            <div class="col-12 col-lg-6">
+                <div class="project-card">
+                    <span class="tech-tag">PHP, MySQL, HTML, CSS, JavaScript</span>
+                    <h5 class="fw-bold">Event Hall Booking System</h5>
+                    <p class="small text-muted">Web-based reservation system managing real-time hall availability.</p>
+                    <ul class="feature-list small flex-grow-1">
+                        <li>User and admin booking interfaces with request processing.</li>
+                        <li>Real-time hall availability management.</li>
+                        <li>Integrated event package management dashboard.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 6. Tourism Management System -->
+            <div class="col-12 col-lg-6">
+                <div class="project-card">
+                    <span class="tech-tag">PHP, MySQL, HTML, CSS, JavaScript</span>
+                    <h5 class="fw-bold">Tourism Management System</h5>
+                    <p class="small text-muted">Web portal for comprehensive tour package and user management.</p>
+                    <ul class="feature-list small flex-grow-1">
+                        <li>Travel package browsing system with secure booking.</li>
+                        <li>Admin tools for updating packages and tracking bookings.</li>
+                        <li>Comprehensive user management and booking tracking.</li>
+                    </ul>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Certificates Section (Side Scroller) -->
+<section id="certificates" class="py-5" style="background: var(--section-bg);">
+    <div class="container">
+        <h2 class="section-title">CERTIFICATIONS</h2>
+        <div id="certCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <!-- Add your certificate images here -->
+                <div class="carousel-item active" data-bs-interval="5000">
+                    <img src="Image_Certificate/Certificate-1.png" class="d-block w-100" alt="Certified Java Full Stack Developer Course">
+                    <br>
+                    <h6 class="fw-bold text-center">CERTIFIED JAVA FULL STACK DEVELOPER COURSE</h6>
+                </div>
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="Image_Certificate/Certificate-2.png" class="d-block w-100" alt="NSDC - Java Full Stack Development">
+                    <br>
+                    <h6 class="fw-bold text-center">NSDC - JAVA FULL STACK DEVELOPMENT</h6>
+                </div>
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="Image_Certificate/Certificate-3.png" class="d-block w-100" alt="HCL GUVI - My SQL">
+                    <br>
+                    <h6 class="fw-bold text-center">HCL GUVI - My SQL</h6>
+                </div>
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="Image_Certificate/Certificate-4.png" class="d-block w-100" alt="HCL GUVI - HTML & CSS">
+                    <br>
+                    <h6 class="fw-bold text-center">HCL GUVI - HTML & CSS</h6>
+                </div>
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="Image_Certificate/Certificate-5.png" class="d-block w-100" alt="HCL GUVI - JAVA FOR BEGINNERS">
+                    <br>
+                    <h6 class="fw-bold text-center">HCL GUVI - JAVA FOR BEGINNERS</h6>
+                </div>
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="Image_Certificate/Certificate-6.png" class="d-block w-100" alt="HCL GUVI - JAVASCRIPT">
+                    <br>
+                    <h6 class="fw-bold text-center">HCL GUVI - JAVASCRIPT</h6>
+                </div>
+                <div class="carousel-item" data-bs-interval="5000">
+                    <img src="Image_Certificate/Certificate-7.png" class="d-block w-100" alt="GREAT LEARNING - ORACLE SQL">
+                    <br>
+                    <h6 class="fw-bold text-center">GREAT LEARNING - ORACLE SQL</h6>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#certCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#certCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="py-5">
+    <div class="container text-center">
+        <h2 class="section-title">CONTACT ME</h2>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="mailto:Uvais.Mohajir@outlook.com" class="btn btn-outline px-4"><i class="fa-solid fa-envelope me-2"></i> Email</a>
+            <a href="https://www.linkedin.com/in/mohammed-uvais-mohajir-f/" target="_blank" class="btn btn-outline px-4"><i class="fab fa-linkedin me-2"></i> LinkedIn</a>
+            <a href="https://github.com/Uvais-Mohajir" target="_blank" class="btn btn-outline px-4"><i class="fab fa-github me-2"></i> GitHub</a>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center">
+    <p class="mb-0 small">Uvais Mohajir - Portfolio © 2026 </p>
+        <p class="mb-4">Tindivanam, Tamil Nadu</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
+    const icon = themeToggle.querySelector('i');
+
+    themeToggle.addEventListener('click', () => {
+        if (body.getAttribute('data-theme') === 'dark') {
+            body.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+            icon.className = 'fas fa-moon';
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            icon.className = 'fas fa-sun';
+        }
+    });
+
+    if (localStorage.getItem('theme') === 'dark') {
+        body.setAttribute('data-theme', 'dark');
+        icon.className = 'fas fa-sun';
+    }
+</script>
+</body>
+</html>
